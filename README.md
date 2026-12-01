@@ -2,32 +2,31 @@
 
 Que Palta es un prototipo Android para acompañar a estudiantes ingresantes mediante misiones sociales pequeñas, exploración del campus y retos colaborativos.
 
-## Compilar la versión 2.3
+## Compilar la aplicación
 
-1. Descarga `QuePalta_Android_Source_v5.zip` desde el chat.
-2. Súbelo sin descomprimir a la raíz de este repositorio, conservando exactamente ese nombre.
-3. GitHub Actions ejecutará **Build Que Palta APK** automáticamente.
-4. Cuando termine correctamente, abre **Releases** y descarga `app-debug.apk` del lanzamiento 2.3 más reciente.
+El proyecto Android ya está incluido en `QuePalta_Android/`; no es necesario subir un ZIP externo.
+
+1. Abre **Actions** en este repositorio.
+2. Ejecuta **Build Que Palta APK** o realiza un cambio en `QuePalta_Android/`.
+3. Descarga `app-debug.apk` desde los artefactos de la ejecución o desde **Releases**.
 
 - [Ver compilaciones](https://github.com/Carhuamaca/QUEPALTA/actions)
 - [Descargar versiones publicadas](https://github.com/Carhuamaca/QUEPALTA/releases)
 
-## Qué mejora en 2.3
+## Qué incluye la versión 2.3
 
-- Biblioteca SVG de iconos propios para las secciones y elementos de la aplicación.
-- Cinco destinos principales en móvil y menú Más para las demás pantallas.
-- Jerarquía tipográfica, espaciado, tarjetas y colores unificados.
-- Microanimaciones para navegación, misiones, progreso, insignias y recompensas.
-- Mejoras de teclado y accesibilidad: foco visible, salto al contenido y gestión del foco en modales.
-- Objetivos táctiles amplios, controles más claros y adaptación a móviles pequeños.
-- Preferencias de texto cómodo y reducción de movimiento.
+- Identidad visual renovada, iconos SVG propios y navegación principal de cinco destinos.
+- Misiones progresivas con dificultad, instrucciones, XP, monedas, niveles, racha e insignias.
+- Búsqueda y filtros por categoría.
+- Mapa esquemático con estaciones de demostración.
+- Escáner QR nativo para Android y entrada manual de códigos QP-01 a QP-05.
+- Patas: creación de invitaciones y retos de colaboración en modo demostración.
+- Perfil editable, diario emocional local, preferencias y exportación de datos.
+- Herramientas de prueba para crear misiones personalizadas localmente.
+- Diseño adaptable, controles amplios, foco visible, navegación accesible y opción de reducir movimiento.
 
-## Funciones conservadas
+## Privacidad y alcance
 
-Misiones progresivas, búsqueda y filtros, XP, niveles, monedas, racha, insignias, mapa esquemático, lector QR nativo/manual, diario emocional local, retos en equipo, perfil, exportación y administración local.
-
-## Alcance y privacidad
-
-El acceso institucional UPC/Microsoft queda pendiente. Esta versión no tiene cuentas ni sincronización en la nube: el progreso, el diario y los retos se guardan localmente en cada dispositivo. El mapa es orientativo y los QR son identificadores de prueba del prototipo.
+No hay inicio de sesión UPC/Microsoft, cuentas ni sincronización en la nube. El progreso, el diario y los equipos se guardan localmente en el dispositivo. Las invitaciones de equipo son demostrativas y no crean grupos en línea. El mapa es orientativo y no utiliza GPS. Los QR son códigos de prueba del prototipo.
 
 El APK generado es una compilación debug para instalar y probar; no es una versión release firmada para Google Play.

@@ -5,7 +5,8 @@ on:
   push:
     branches: [main]
     paths:
-      - "QuePalta_Android_Source_v5.zip"
+      - "QuePalta_Android/**"
+      - ".github/workflows/build-apk.yml"
 
 permissions:
   contents: write
@@ -26,27 +27,25 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
         with:
-          packages: platform-tools
+          packages: platform-tools platforms;android-35 build-tools;35.0.0
 
-      - name: Install Android platform
-        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
-
-      - name: Set up Gradle 8.13
+      - name: Set up Gradle 8.10.2
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: "8.13"
-
-      - name: Extract Android source
-        run: |
-          test -f QuePalta_Android_Source_v5.zip
-          unzip -q QuePalta_Android_Source_v5.zip
-          test -f QuePalta_Android/app/build.gradle.kts
-          grep -q 'versionName = "2.3.0"' QuePalta_Android/app/build.gradle.kts
+          gradle-version: "8.10.2"
 
       - name: Build debug APK
         run: gradle --no-daemon -p QuePalta_Android :app:assembleDebug
 
-      - name: Publish APK as downloadable release asset
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Que-Palta-2.3-APK
+          path: QuePalta_Android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish APK release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: quepalta-2.3-build-${{ github.run_number }}
