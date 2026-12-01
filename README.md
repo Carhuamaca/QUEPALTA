@@ -24,7 +24,7 @@ El código está preparado para Supabase, pero el titular del proyecto debe crea
 2. Ejecutar en SQL Editor, en este orden, `supabase/migrations/20261201000000_quepalta.sql` y `supabase/migrations/20261201010000_quepalta_security_hardening.sql` (la segunda migración refuerza bloqueos, roles de grupo y límites de miembros).
 3. Desplegar la función desde supabase/functions/delete-account.
 4. Añadir SUPABASE_URL y la clave pública/anon en QuePalta_Android/app/src/main/assets/app-config.js. Nunca usar la clave service_role en Android.
-5. Configurar autenticación y confirmación de correo.
+5. Configurar autenticación y confirmación de correo. Añadir `SUPPORT_EMAIL` (correo real de soporte/privacidad) en `app-config.js`; mientras falte, el registro público queda bloqueado.
 6. Registrar al administrador después de crear la cuenta:
    insert into public.admin_users(user_id) select id from auth.users where email = 'EMAIL_ADMIN';
 7. Probar con varias cuentas el registro, sincronización, grupos, reportes, bloqueos, QR y borrado antes de aceptar usuarios.
