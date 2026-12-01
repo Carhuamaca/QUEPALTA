@@ -21,7 +21,7 @@ Aplicación independiente para acompañar a estudiantes ingresantes con misiones
 El código está preparado para Supabase, pero el titular del proyecto debe crear su propio backend. No hay acceso automático a una cuenta externa.
 
 1. Crear un proyecto Supabase.
-2. Ejecutar el archivo de migración supabase/migrations/20261201000000_quepalta.sql en SQL Editor.
+2. Ejecutar en SQL Editor, en este orden, `supabase/migrations/20261201000000_quepalta.sql` y `supabase/migrations/20261201010000_quepalta_security_hardening.sql` (la segunda migración refuerza bloqueos, roles de grupo y límites de miembros).
 3. Desplegar la función desde supabase/functions/delete-account.
 4. Añadir SUPABASE_URL y la clave pública/anon en QuePalta_Android/app/src/main/assets/app-config.js. Nunca usar la clave service_role en Android.
 5. Configurar autenticación y confirmación de correo.
