@@ -19,7 +19,33 @@ as $$
 $$;
 
 revoke all on function public.is_blocked_pair(uuid, uuid) from public;
-grant execute on function public.is_blocked_pair(uuid, uuid) to authenticated;
+
+-- Expose only the final visibility decision for a real team id, never the
+-- raw blocked-pair predicate.
+create or replace function public.can_view_team(p_team_id uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $
+  select exists (
+    select 1
+    from public.teams t
+    where t.id = p_team_id
+      and (
+        t.creator_id = auth.uid()
+        or public.is_admin()
+        or (
+          t.is_active = true
+          and not public.is_blocked_pair(t.creator_id, auth.uid())
+        )
+      )
+  );
+$;
+
+revoke all on function public.can_view_team(uuid) from public;
+grant execute on function public.can_view_team(uuid) to authenticated;
 
 create or replace function public.can_view_profile(p_profile_id uuid)
 returns boolean
@@ -57,14 +83,7 @@ create policy "teams_read_active"
 on public.teams
 for select
 to authenticated
-using (
-  creator_id = auth.uid()
-  or public.is_admin()
-  or (
-    is_active = true
-    and not public.is_blocked_pair(creator_id, auth.uid())
-  )
-);
+using (public.can_view_team(id));
 
 -- Prevent members from assigning themselves the owner role through the REST API.
 drop policy if exists "members_join_self" on public.team_members;
