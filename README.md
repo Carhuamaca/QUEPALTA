@@ -1,32 +1,56 @@
-# QUE PALTA — Android 2.3.0
+# QUE PALTA 3.0 — Android
 
-Que Palta es un prototipo Android para acompañar a estudiantes ingresantes mediante misiones sociales pequeñas, exploración del campus y retos colaborativos.
+Aplicación independiente para acompañar a estudiantes ingresantes con misiones progresivas, exploración del campus, comunidad y bienestar personal. No es oficial ni está afiliada a UPC.
 
-## Compilar la aplicación
+## Funciones
+- Inicio con Vitocho, misiones recomendadas y progreso sin rankings.
+- Diez misiones con categorías, dificultad, pasos, XP e insignias.
+- Misiones QR: tokens aleatorios, caducidad y validación en servidor Supabase.
+- Mapa basado en puntos del plano de accesibilidad de UPC Monterrico y enlaces al plano oficial y a indicaciones.
+- Registro e inicio de sesión con Supabase Auth.
+- Sincronización de perfil, XP, monedas y misiones completadas.
+- Comunidad con grupos, perfiles públicos voluntarios, reportes y bloqueos.
+- Avatar, niveles, insignias y preferencias de accesibilidad.
+- Diario emocional privado y local.
+- Recordatorios diarios con WorkManager.
+- Panel de administración protegido por tabla de admins y RLS.
+- Solicitud de eliminación de cuenta mediante Edge Function.
+- WebViewAssetLoader, HTTPS, QR nativo y navegación externa restringida.
 
-El proyecto Android ya está incluido en `QuePalta_Android/`; no es necesario subir un ZIP externo.
+## Configuración de Supabase necesaria
+El código está preparado para Supabase, pero el titular del proyecto debe crear su propio backend. No hay acceso automático a una cuenta externa.
 
-1. Abre **Actions** en este repositorio.
-2. Ejecuta **Build Que Palta APK** o realiza un cambio en `QuePalta_Android/`.
-3. Descarga `app-debug.apk` desde los artefactos de la ejecución o desde **Releases**.
+1. Crear un proyecto Supabase.
+2. Ejecutar el archivo de migración supabase/migrations/20261201000000_quepalta.sql en SQL Editor.
+3. Desplegar la función desde supabase/functions/delete-account.
+4. Añadir SUPABASE_URL y la clave pública/anon en QuePalta_Android/app/src/main/assets/app-config.js. Nunca usar la clave service_role en Android.
+5. Configurar autenticación y confirmación de correo.
+6. Registrar al administrador después de crear la cuenta:
+   insert into public.admin_users(user_id) select id from auth.users where email = 'EMAIL_ADMIN';
+7. Probar con varias cuentas el registro, sincronización, grupos, reportes, bloqueos, QR y borrado antes de aceptar usuarios.
 
-- [Ver compilaciones](https://github.com/Carhuamaca/QUEPALTA/actions)
-- [Descargar versiones publicadas](https://github.com/Carhuamaca/QUEPALTA/releases)
+## Compilaciones
+La GitHub Action genera:
+- Que-Palta-3.0-APK: APK debug instalable para pruebas Android.
+- Que-Palta-3.0-AAB: Android App Bundle de release. Sin secretos de firma, el AAB queda sin firmar y no puede subirse a Play Console.
 
-## Qué incluye la versión 2.3
+Para firmar release, añadir los GitHub Actions repository secrets:
+- ANDROID_KEYSTORE_BASE64
+- ANDROID_KEYSTORE_PASSWORD
+- ANDROID_KEY_ALIAS
+- ANDROID_KEY_PASSWORD
 
-- Identidad visual renovada, iconos SVG propios y navegación principal de cinco destinos.
-- Misiones progresivas con dificultad, instrucciones, XP, monedas, niveles, racha e insignias.
-- Búsqueda y filtros por categoría.
-- Mapa esquemático con estaciones de demostración.
-- Escáner QR nativo para Android y entrada manual de códigos QP-01 a QP-05.
-- Patas: creación de invitaciones y retos de colaboración en modo demostración.
-- Perfil editable, diario emocional local, preferencias y exportación de datos.
-- Herramientas de prueba para crear misiones personalizadas localmente.
-- Diseño adaptable, controles amplios, foco visible, navegación accesible y opción de reducir movimiento.
+Nunca subir el keystore ni sus contraseñas al repositorio.
 
-## Privacidad y alcance
+## Google Play y producción
+El target API está configurado en 36. La publicación exige además firma release, ficha y declaraciones de Play Console, política de privacidad con contacto real, pruebas y revisión aplicables. Algunas cuentas personales nuevas deben completar una prueba cerrada antes de solicitar producción.
 
-No hay inicio de sesión UPC/Microsoft, cuentas ni sincronización en la nube. El progreso, el diario y los equipos se guardan localmente en el dispositivo. Las invitaciones de equipo son demostrativas y no crean grupos en línea. El mapa es orientativo y no utiliza GPS. Los QR son códigos de prueba del prototipo.
+## Revisión previa
+- Confirmar los puntos del plano con la administración del campus antes de colocar QR físicos.
+- No hay login institucional UPC ni verificación de matrícula.
+- El diario emocional nunca se sincroniza.
+- Completar identidad y correo del responsable de privacidad antes de abrir el registro público.
+- Realizar pruebas reales de seguridad, accesibilidad, recuperación, sincronización, QR, recordatorios y eliminación de cuenta.
 
-El APK generado es una compilación debug para instalar y probar; no es una versión release firmada para Google Play.
+Enlaces: repositorio https://github.com/Carhuamaca/QUEPALTA | Actions https://github.com/Carhuamaca/QUEPALTA/actions | Releases https://github.com/Carhuamaca/QUEPALTA/releases
+Plano oficial: https://www.upc.edu.pe/nosotros/pilares-estrategicos/resultados/documentos/CAMPUS%20UPC%20MONTERRICO_MAPA%20ACCESIBILIDAD.pdf

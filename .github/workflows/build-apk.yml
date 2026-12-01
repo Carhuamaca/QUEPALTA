@@ -1,55 +1,84 @@
-name: Build Que Palta APK
-
+name: Build Que Palta 3.0
 on:
   workflow_dispatch:
   push:
     branches: [main]
     paths:
       - "QuePalta_Android/**"
+      - "supabase/**"
+      - "PRIVACY_POLICY.md"
+      - "README.md"
       - ".github/workflows/build-apk.yml"
-
 permissions:
   contents: write
-
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up JDK 17
-        uses: actions/setup-java@v4
+      - uses: actions/checkout@v4
+        name: Checkout repository
+      - uses: actions/setup-java@v4
+        name: Set up JDK 17
         with:
           distribution: temurin
           java-version: "17"
-
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      - uses: android-actions/setup-android@v3
+        name: Set up Android SDK 36
         with:
-          packages: platform-tools platforms;android-35 build-tools;35.0.0
-
-      - name: Set up Gradle 8.10.2
-        uses: gradle/actions/setup-gradle@v4
+          packages: platform-tools platforms;android-36 build-tools;36.0.0
+      - uses: gradle/actions/setup-gradle@v4
+        name: Set up Gradle 8.11.1
         with:
-          gradle-version: "8.10.2"
-
-      - name: Build debug APK
-        run: gradle --no-daemon -p QuePalta_Android :app:assembleDebug
-
-      - name: Upload APK artifact
-        uses: actions/upload-artifact@v4
+          gradle-version: "8.11.1"
+      - name: Prepare optional release signing key
+        id: signing
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ] && [ -n "$KEYSTORE_PASSWORD" ] && [ -n "$KEY_ALIAS" ] && [ -n "$KEY_PASSWORD" ]; then
+            echo "$KEYSTORE_B64" | base64 --decode > "$RUNNER_TEMP/quepalta-release.jks"
+            echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/quepalta-release.jks" >> "$GITHUB_ENV"
+            echo "signed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::AAB is unsigned. Add ANDROID_KEYSTORE_* repository secrets to sign it for Play Console."
+          fi
+      - name: Build APK and Android App Bundle
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: gradle --no-daemon -p QuePalta_Android :app:assembleDebug :app:bundleRelease
+      - uses: actions/upload-artifact@v4
+        name: Upload installable APK
         with:
-          name: Que-Palta-2.3-APK
+          name: Que-Palta-3.0-APK
           path: QuePalta_Android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
-
-      - name: Publish APK release
-        uses: softprops/action-gh-release@v2
+      - uses: actions/upload-artifact@v4
+        name: Upload Play App Bundle candidate
         with:
-          tag_name: quepalta-2.3-build-${{ github.run_number }}
-          name: Que Palta 2.3 APK ${{ github.run_number }}
+          name: Que-Palta-3.0-AAB
+          path: QuePalta_Android/app/build/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+          retention-days: 30
+      - name: Build summary
+        env:
+          IS_SIGNED: ${{ steps.signing.outputs.signed }}
+        run: |
+          echo "## Que Palta 3.0" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Target API: 36" >> "$GITHUB_STEP_SUMMARY"
+          echo "- APK: debug-signed, for installation/testing" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$IS_SIGNED" = "true" ]; then echo "- AAB: signed" >> "$GITHUB_STEP_SUMMARY"; else echo "- AAB: unsigned, not Play-uploadable" >> "$GITHUB_STEP_SUMMARY"; fi
+      - uses: softprops/action-gh-release@v2
+        name: Publish test APK release
+        with:
+          tag_name: quepalta-3.0-build-${{ github.run_number }}
+          name: Que Palta 3.0 build ${{ github.run_number }}
           draft: false
           prerelease: true
           files: QuePalta_Android/app/build/outputs/apk/debug/app-debug.apk
