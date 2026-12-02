@@ -9,7 +9,8 @@ module.exports = function handler(req, res) {
   const config = {
     SUPABASE_URL: process.env.SUPABASE_URL || "",
     SUPABASE_ANON_KEY: process.env.SUPABASE_ANON_KEY || process.env.SUPABASE_PUBLISHABLE_KEY || "",
-    SUPPORT_EMAIL: process.env.SUPPORT_EMAIL || ""
+    SUPPORT_EMAIL: process.env.SUPPORT_EMAIL || "",
+    AUTH_EMAIL_READY: process.env.AUTH_EMAIL_READY === "true"
   };
 
   res.setHeader("Content-Type", "application/javascript; charset=utf-8");

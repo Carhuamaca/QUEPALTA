@@ -76,3 +76,11 @@ La versión web obtiene su configuración pública en tiempo de ejecución desde
 - `SUPPORT_EMAIL`: correo real de soporte y privacidad que se mostrará a los usuarios.
 
 No crear variables públicas para `SUPABASE_SERVICE_ROLE_KEY`. La Edge Function de eliminación usa esa clave solo en el entorno seguro de Supabase.
+
+
+### Registro público y correo de autenticación
+El formulario de registro solo se habilita cuando `AUTH_EMAIL_READY=true` en Vercel. Antes de activarlo, configura un SMTP transaccional en Supabase Auth y ajusta **Authentication → URL Configuration**:
+- Site URL: `https://que-palta.vercel.app`
+- Redirect URL: `https://que-palta.vercel.app/**`
+
+El SMTP predeterminado de Supabase es de desarrollo: solo entrega correos a direcciones autorizadas del equipo del proyecto. No es suficiente para cuentas de estudiantes. La lista de proveedores compatibles incluye Resend, AWS SES, Postmark, SendGrid y Brevo; usa uno con dominio remitente verificado.

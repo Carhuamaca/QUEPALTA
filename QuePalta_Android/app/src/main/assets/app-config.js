@@ -3,5 +3,6 @@
 window.QUEPALTA_CONFIG = {
   SUPABASE_URL: "https://bdtkswjksptuyeeilxyy.supabase.co",
   SUPABASE_ANON_KEY: "sb_publishable_Ro7ze1zHGE1JPltBfqY4kA_dm--dllu",
-  SUPPORT_EMAIL: "Vitochoelpapucrack@gmail.com"
+  SUPPORT_EMAIL: "Vitochoelpapucrack@gmail.com",
+  AUTH_EMAIL_READY: false
 };
