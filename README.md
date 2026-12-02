@@ -54,3 +54,16 @@ El target API está configurado en 36. La publicación exige además firma relea
 
 Enlaces: repositorio https://github.com/Carhuamaca/QUEPALTA | Actions https://github.com/Carhuamaca/QUEPALTA/actions | Releases https://github.com/Carhuamaca/QUEPALTA/releases
 Plano oficial: https://www.upc.edu.pe/nosotros/pilares-estrategicos/resultados/documentos/CAMPUS%20UPC%20MONTERRICO_MAPA%20ACCESIBILIDAD.pdf
+
+## Versión web / PWA
+
+La versión web vive en la carpeta web y reutiliza las pantallas y la lógica de Que Palta. Incluye diseño adaptable, modo local con almacenamiento del navegador, instalación como PWA, caché de inicio para uso sin conexión, lector QR mediante cámara en navegadores compatibles, generación de QR en el panel administrador y notificaciones del navegador mientras el sitio permanece abierto.
+
+### Despliegue en Vercel
+- Importar este repositorio desde GitHub en Vercel.
+- Configurar Root Directory como web.
+- Usar despliegue estático (sin comando de build ni instalación de dependencias; output directory .).
+- El archivo web/app-config.js contiene valores públicos vacíos por defecto. Para habilitar cuentas, grupos y sincronización hay que desplegar las migraciones y Edge Function de Supabase indicadas arriba y rellenar la URL del proyecto, la clave anon/publishable y el correo de soporte.
+- Nunca colocar service_role ni secretos de servidor en archivos públicos.
+
+La cámara QR necesita HTTPS y permiso del usuario. Los recordatorios web dependen del permiso de notificaciones y solo se pueden programar mientras el sitio permanece abierto; Android conserva los recordatorios nativos.

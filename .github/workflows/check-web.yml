@@ -1,0 +1,36 @@
+name: Check Que Palta Web
+on:
+  push:
+    paths:
+      - "web/**"
+      - ".github/workflows/check-web.yml"
+  pull_request:
+    paths:
+      - "web/**"
+      - ".github/workflows/check-web.yml"
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check embedded JavaScript
+        run: |
+          python - <<'PY'
+          import re
+          source = open("web/index.html", encoding="utf-8").read()
+          scripts = re.findall(r"<script(?![^>]*src=)[^>]*>([\\s\\S]*?)</script>", source, re.I)
+          if not scripts:
+              raise SystemExit("No inline app script found")
+          open("/tmp/quepalta-web.js", "w", encoding="utf-8").write(scripts[0])
+          PY
+          node --check /tmp/quepalta-web.js
+      - name: Verify web app shell
+        run: |
+          test -f web/app-config.js
+          test -f web/manifest.webmanifest
+          test -f web/service-worker.js
+          test -f web/privacy.html
+          grep -q "startWebQrScanner" web/index.html
