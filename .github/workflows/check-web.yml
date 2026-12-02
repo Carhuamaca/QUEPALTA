@@ -19,12 +19,13 @@ jobs:
       - name: Check embedded JavaScript
         run: |
           python - <<'PY'
-          import re
           source = open("web/index.html", encoding="utf-8").read()
-          scripts = re.findall(r"<script(?![^>]*src=)[^>]*>([\\s\\S]*?)</script>", source, re.I)
-          if not scripts:
+          first_close = source.find("</script>")
+          start = source.find("<script>", first_close + len("</script>"))
+          end = source.find("</script>", start)
+          if start < 0 or end < 0:
               raise SystemExit("No inline app script found")
-          open("/tmp/quepalta-web.js", "w", encoding="utf-8").write(scripts[0])
+          open("/tmp/quepalta-web.js", "w", encoding="utf-8").write(source[start + len("<script>"):end])
           PY
           node --check /tmp/quepalta-web.js
       - name: Verify web app shell
