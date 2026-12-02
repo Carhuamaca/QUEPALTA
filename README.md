@@ -84,3 +84,7 @@ El formulario de registro solo se habilita cuando `AUTH_EMAIL_READY=true` en Ver
 - Redirect URL: `https://que-palta.vercel.app/**`
 
 El SMTP predeterminado de Supabase es de desarrollo: solo entrega correos a direcciones autorizadas del equipo del proyecto. No es suficiente para cuentas de estudiantes. La lista de proveedores compatibles incluye Resend, AWS SES, Postmark, SendGrid y Brevo; usa uno con dominio remitente verificado.
+
+
+### Validación de misiones
+Cada misión registra su inicio en el servidor, exige evidencias por paso, respeta el tiempo estimado y requiere aprobar tres preguntas de cierre corregidas en Postgres. Las respuestas correctas se guardan en un esquema privado y no se envían al navegador. Las misiones QR también necesitan el código oficial de su estación. El registro público permanece pausado hasta configurar SMTP transaccional en Supabase.
