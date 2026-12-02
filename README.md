@@ -67,3 +67,12 @@ La versión web vive en la carpeta web y reutiliza las pantallas y la lógica de
 - Nunca colocar service_role ni secretos de servidor en archivos públicos.
 
 La cámara QR necesita HTTPS y permiso del usuario. Los recordatorios web dependen del permiso de notificaciones y solo se pueden programar mientras el sitio permanece abierto; Android conserva los recordatorios nativos.
+
+
+### Configuración segura de Supabase en Vercel
+La versión web obtiene su configuración pública en tiempo de ejecución desde `/api/config.js`. Configura en Vercel estas variables para Production (y Preview solo para pruebas):
+- `SUPABASE_URL`: URL HTTPS del proyecto.
+- `SUPABASE_ANON_KEY` o `SUPABASE_PUBLISHABLE_KEY`: clave pública anon/publishable. Es la única clave que puede llegar al navegador; RLS debe proteger cada tabla.
+- `SUPPORT_EMAIL`: correo real de soporte y privacidad que se mostrará a los usuarios.
+
+No crear variables públicas para `SUPABASE_SERVICE_ROLE_KEY`. La Edge Function de eliminación usa esa clave solo en el entorno seguro de Supabase.
