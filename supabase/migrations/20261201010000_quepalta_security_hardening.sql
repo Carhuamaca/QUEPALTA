@@ -28,8 +28,7 @@ language sql
 stable
 security definer
 set search_path = public
-as $
-  select exists (
+as $$  select exists (
     select 1
     from public.teams t
     where t.id = p_team_id
@@ -42,7 +41,7 @@ as $
         )
       )
   );
-$;
+$$;
 
 revoke all on function public.can_view_team(uuid) from public;
 grant execute on function public.can_view_team(uuid) to authenticated;
