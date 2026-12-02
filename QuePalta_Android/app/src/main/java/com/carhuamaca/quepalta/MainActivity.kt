@@ -99,6 +99,10 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun openExternal(url: String) {
+        if (url.startsWith("mailto:")) {
+            runCatching { startActivity(Intent(Intent.ACTION_SENDTO, Uri.parse(url))) }
+            return
+        }
         if (!url.startsWith("https://")) return
         runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
     }
